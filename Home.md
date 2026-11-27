@@ -41,6 +41,8 @@ More in [Using the dashboard](Using-the-dashboard).
 - [Hardware and OS support](Hardware-and-OS-support)
 - [Using the dashboard](Using-the-dashboard) — a short tour
 - [Troubleshooting](Troubleshooting) — common problems
+- [HTTP API](API) — the APIs, curl + jq recipes
+- [Metrics](Metrics) — Prometheus and Grafana (optional)
 - [FAQ](FAQ)
 - [Roadmap](Roadmap) — open issues
 

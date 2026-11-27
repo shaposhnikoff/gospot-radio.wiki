@@ -41,6 +41,8 @@ GoSpot — хотспот цифровой голосовой связи на Ra
 - [Железо и ОС](Hardware-and-OS-support-ru)
 - [Работа с панелью](Using-the-dashboard-ru) — короткий обзор
 - [Неполадки](Troubleshooting-ru) — частые проблемы
+- [HTTP API](API-ru) — API и рецепты curl + jq
+- [Метрики](Metrics-ru) — Prometheus и Grafana (по желанию)
 - [Вопросы и ответы](FAQ-ru)
 - [Планы](Roadmap-ru) — открытые задачи
 

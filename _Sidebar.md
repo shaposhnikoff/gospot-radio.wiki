@@ -6,6 +6,8 @@
 - [Hardware and OS support](Hardware-and-OS-support)
 - [Using the dashboard](Using-the-dashboard)
 - [Troubleshooting](Troubleshooting)
+- [HTTP API](API)
+- [Metrics](Metrics)
 - [FAQ](FAQ)
 - [Roadmap](Roadmap)
 
@@ -15,6 +17,8 @@
 - [Железо и ОС](Hardware-and-OS-support-ru)
 - [Работа с панелью](Using-the-dashboard-ru)
 - [Неполадки](Troubleshooting-ru)
+- [HTTP API](API-ru)
+- [Метрики](Metrics-ru)
 - [Вопросы и ответы](FAQ-ru)
 - [Планы](Roadmap-ru)
 
