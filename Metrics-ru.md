@@ -14,7 +14,17 @@ sudo systemctl restart gospot-panel
 curl -s http://127.0.0.1:8787/metrics | head
 ```
 
-`METRICS_LISTEN=panel` (по умолчанию) отдаёт их на порту панели состояния, `http://<плата>:8787/metrics`. Значение `127.0.0.1:9101` или `:9101` включает отдельный слушатель, который отдаёт только `/metrics`. Порт оператора (8789) `/metrics` не отдаёт никогда. Пароля нет, поэтому опрашивайте из доверенной сети.
+`METRICS_LISTEN=panel` (по умолчанию) отдаёт их на порту панели состояния, `http://<PANEL_LISTEN_ADDRESS>:8787/metrics`. Панель слушает **только loopback** (`PANEL_LISTEN_ADDRESS=127.0.0.1`, в том числе после обновления со старого релиза), поэтому по умолчанию опрашивать может только сама плата. Для Prometheus на другой машине выберите одно:
+
+```sh
+# Только /metrics в сеть (порт 9101), панель остаётся на loopback:
+sudo sed -i 's/^METRICS_LISTEN=.*/METRICS_LISTEN=0.0.0.0:9101/' /etc/gospot/gospot.conf
+# или вся панель состояния вместе с /metrics на 8787 (открывает и /api/dashboard и /api/status без входа):
+sudo sed -i 's/^PANEL_LISTEN_ADDRESS=.*/PANEL_LISTEN_ADDRESS=0.0.0.0/' /etc/gospot/gospot.conf
+sudo systemctl restart gospot-panel
+```
+
+Отдельный `METRICS_LISTEN` (`0.0.0.0:9101`, `:9101` или `127.0.0.1:9101`) отдаёт только `/metrics`, а порт панели на него отвечает `404`. Порт оператора (8789) `/metrics` не отдаёт никогда. Пароля нет, поэтому опрашивайте из доверенной сети.
 
 ## Prometheus
 
@@ -23,7 +33,7 @@ scrape_configs:
   - job_name: gospot
     scrape_interval: 15s
     static_configs:
-      - targets: ['192.168.1.50:8787']   # ваша плата
+      - targets: ['192.168.1.50:9101']   # ваша плата: METRICS_LISTEN или 8787 при открытом PANEL_LISTEN_ADDRESS
 ```
 
 ## Метрики

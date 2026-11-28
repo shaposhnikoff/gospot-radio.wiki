@@ -33,7 +33,8 @@ What to know before you change anything:
 | Active profile, monitor state | `/run/gospot-monitor/` (`PROFILE_STATE_FILE`, `MONITOR_STATE_FILE`) | cleared at reboot |
 | BrandMeister page state | `/var/lib/gospot-bm/` (`DASHBOARD_BM_STATE_DIR`) | `gospot-wizard`, `700` |
 | Dashboard CSS overrides | `/etc/gospot-css.ini` (`GOSPOT_CSS_FILE`) | root, `644` |
-| Logs of the radio programs | `/var/log/gospot/` (`GOSPOT_LOG_DIR`) | — |
+| Logs of the radio programs (each writes one only with `[Log] FileLevel` ≥ 1 and `FilePath` = this directory) | `/var/log/gospot/` (`GOSPOT_LOG_DIR`) | — |
+| Marker of the one-time log level migration (what it changed) | `/var/lib/gospot/log-levels-migrated` (`DASHBOARD_STATE_DIR`) | root, `600` |
 
 The admin password is created at first boot (image) or by the package
 postinst. Configuration → Remote Access Password sets it and, with the same
@@ -52,9 +53,9 @@ backup restores into GoSpot.
 | Gateways | `/etc/ysfgateway`, `/etc/dgidgateway`, `/etc/p25gateway`, `/etc/nxdngateway`, `/etc/m17gateway`, `/etc/dapnetgateway`, `/etc/aprsgateway`, `/etc/ircddbgateway` (`CONF_*`) |
 | Cross-mode bridges | `/etc/ysf2dmr`, `/etc/ysf2nxdn`, `/etc/ysf2p25`, `/etc/dmr2ysf`, `/etc/dmr2nxdn`, `/etc/nxdn2dmr` |
 | D-Star | `/etc/dstarrepeater`, `/etc/ircddbgateway`, `/etc/timeserver`, `/etc/starnetserver` |
-| Which controller runs (MMDVMHost or DStarRepeater) | `/etc/dstar-radio.mmdvmhost`, `/etc/dstar-radio.dstarrepeater` (`MARKER_*`) |
+| Which controller runs (MMDVMHost or DStarRepeater), the modem type (`[Modem] Hardware`) and the BrandMeister hotspot password | `/etc/dstar-radio.mmdvmhost`, `/etc/dstar-radio.dstarrepeater` (`MARKER_*`); `gospot-radio` creates the MMDVMHost one with no modem selected when neither exists, and never changes an existing one |
 | Remote control by RF | `/etc/gospot-remote` (`CONF_GOSPOT_REMOTE`) |
-| Host lists and ID databases | `/usr/local/etc/` (`GOSPOT_HOSTS_DIR`), updated by `gospot-hostfiles.timer` from [gospot-hostfiles](https://github.com/shaposhnikoff/gospot-hostfiles) |
+| Host lists and ID databases | `/usr/local/etc/` (`GOSPOT_HOSTS_DIR`), updated by `gospot-hostfiles.timer` (daily) and `gospot-hostfiles-missing.timer` (a minute after boot while missing) from [gospot-hostfiles](https://github.com/shaposhnikoff/gospot-hostfiles) |
 
 **Hotspot Security password.** The password of your BrandMeister hotspot
 (not your BrandMeister account password) is `Password=` in the

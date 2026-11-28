@@ -10,6 +10,7 @@
 - [Metrics](Metrics)
 - [Settings and secrets](Settings-and-secrets)
 - [FAQ](FAQ)
+- [Changelog](Changelog)
 - [Roadmap](Roadmap)
 
 **Русский**
@@ -22,6 +23,7 @@
 - [Метрики](Metrics-ru)
 - [Настройки и секреты](Settings-and-secrets-ru)
 - [Вопросы и ответы](FAQ-ru)
+- [Журнал изменений](Changelog-ru)
 - [Планы](Roadmap-ru)
 
 [Repository](https://github.com/shaposhnikoff/gospot-radio) · [Releases](https://github.com/shaposhnikoff/gospot-radio/releases) · [Discussions](https://github.com/shaposhnikoff/gospot-radio/discussions)

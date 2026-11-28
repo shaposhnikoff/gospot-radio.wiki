@@ -34,7 +34,8 @@
 | Активный профиль, состояние монитора | `/run/gospot-monitor/` (`PROFILE_STATE_FILE`, `MONITOR_STATE_FILE`) | стирается при перезагрузке |
 | Состояние страницы BrandMeister | `/var/lib/gospot-bm/` (`DASHBOARD_BM_STATE_DIR`) | `gospot-wizard`, `700` |
 | Свои стили дашборда | `/etc/gospot-css.ini` (`GOSPOT_CSS_FILE`) | root, `644` |
-| Журналы радиопрограмм | `/var/log/gospot/` (`GOSPOT_LOG_DIR`) | — |
+| Журналы радиопрограмм (каждая пишет журнал только при `[Log] FileLevel` ≥ 1 и `FilePath`, равном этому каталогу) | `/var/log/gospot/` (`GOSPOT_LOG_DIR`) | — |
+| Маркер однократной миграции уровней журналов (что она изменила) | `/var/lib/gospot/log-levels-migrated` (`DASHBOARD_STATE_DIR`) | root, `600` |
 
 Пароль админки создаётся при первой загрузке (образ) или postinst пакета.
 Configuration → Remote Access Password задаёт его и тем же значением пароль
@@ -53,9 +54,9 @@ Configuration → Remote Access Password задаёт его и тем же зн
 | Шлюзы | `/etc/ysfgateway`, `/etc/dgidgateway`, `/etc/p25gateway`, `/etc/nxdngateway`, `/etc/m17gateway`, `/etc/dapnetgateway`, `/etc/aprsgateway`, `/etc/ircddbgateway` (`CONF_*`) |
 | Мосты между режимами | `/etc/ysf2dmr`, `/etc/ysf2nxdn`, `/etc/ysf2p25`, `/etc/dmr2ysf`, `/etc/dmr2nxdn`, `/etc/nxdn2dmr` |
 | D-Star | `/etc/dstarrepeater`, `/etc/ircddbgateway`, `/etc/timeserver`, `/etc/starnetserver` |
-| Какой контроллер работает (MMDVMHost или DStarRepeater) | `/etc/dstar-radio.mmdvmhost`, `/etc/dstar-radio.dstarrepeater` (`MARKER_*`) |
+| Какой контроллер работает (MMDVMHost или DStarRepeater), тип модема (`[Modem] Hardware`) и пароль хотспота BrandMeister | `/etc/dstar-radio.mmdvmhost`, `/etc/dstar-radio.dstarrepeater` (`MARKER_*`); `gospot-radio` создаёт маркер MMDVMHost без выбранного модема, если нет ни одного, и никогда не меняет существующий |
 | Удалённое управление по эфиру | `/etc/gospot-remote` (`CONF_GOSPOT_REMOTE`) |
-| Списки хостов и базы ID | `/usr/local/etc/` (`GOSPOT_HOSTS_DIR`), обновляет `gospot-hostfiles.timer` из [gospot-hostfiles](https://github.com/shaposhnikoff/gospot-hostfiles) |
+| Списки хостов и базы ID | `/usr/local/etc/` (`GOSPOT_HOSTS_DIR`), обновляют `gospot-hostfiles.timer` (раз в сутки) и `gospot-hostfiles-missing.timer` (через минуту после загрузки, если их нет) из [gospot-hostfiles](https://github.com/shaposhnikoff/gospot-hostfiles) |
 
 **Пароль Hotspot Security.** Пароль вашего хотспота в BrandMeister (не
 пароль учётной записи BrandMeister) — это `Password=` в секции

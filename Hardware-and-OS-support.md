@@ -16,9 +16,9 @@ Source: [README.md](https://github.com/shaposhnikoff/gospot-radio/blob/main/READ
 | Suite in the apt repository | `gospot` | `gospot-radio` |
 | --- | --- | --- |
 | `bookworm` | yes | yes |
-| `trixie` | yes | not yet (the image ships its own build) |
+| `trixie` | yes | yes, its own `…+trixie` build |
 
-`gospot` is a static Go binary plus Python helpers and installs on both. The Bookworm build of `gospot-radio` is not published for Trixie because its D-Star daemons link wxWidgets and ALSA, whose armhf ABI changed in Trixie. Details: [gospot-repo, Suites](https://github.com/shaposhnikoff/gospot-repo#suites).
+`gospot` is a static Go binary plus Python helpers and is the same file in both suites. `gospot-radio` is built separately for each: the Bookworm build is never offered on Trixie because its D-Star daemons link wxWidgets and ALSA, whose armhf ABI changed in Trixie. The radio programs are built from pinned upstream sources in a container of each release. Details: [gospot-repo, Suites](https://github.com/shaposhnikoff/gospot-repo#suites).
 
 ## Modems
 

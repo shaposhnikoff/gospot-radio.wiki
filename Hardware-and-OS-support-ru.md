@@ -16,9 +16,9 @@
 | Набор в apt-репозитории | `gospot` | `gospot-radio` |
 | --- | --- | --- |
 | `bookworm` | да | да |
-| `trixie` | да | пока нет (в образе своя сборка) |
+| `trixie` | да | да, своя сборка `…+trixie` |
 
-`gospot` — статический бинарник Go и помощники на Python, ставится на обе ОС. Сборка `gospot-radio` под Bookworm для Trixie не публикуется: демоны D-Star связаны с wxWidgets и ALSA, у которых в Trixie сменился ABI armhf. Подробно: [gospot-repo, Suites](https://github.com/shaposhnikoff/gospot-repo#suites).
+`gospot` — статический бинарник Go и помощники на Python, в обоих выпусках это один и тот же файл. `gospot-radio` собирается отдельно для каждого: сборку для Bookworm на Trixie не предлагают никогда, потому что демоны D-Star связаны с wxWidgets и ALSA, у которых в Trixie сменился ABI armhf. Радиопрограммы собираются из закреплённых исходников апстрима в контейнере каждого выпуска. Подробно: [gospot-repo, Suites](https://github.com/shaposhnikoff/gospot-repo#suites).
 
 ## Модемы
 

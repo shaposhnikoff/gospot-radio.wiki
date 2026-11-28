@@ -14,7 +14,17 @@ sudo systemctl restart gospot-panel
 curl -s http://127.0.0.1:8787/metrics | head
 ```
 
-`METRICS_LISTEN=panel` (the default) serves them on the status panel port, `http://<board>:8787/metrics`. Set it to `127.0.0.1:9101` or `:9101` for a separate listener that serves only `/metrics`. The operator port (8789) never serves `/metrics`. There is no password, so scrape from a network you trust.
+`METRICS_LISTEN=panel` (the default) serves them on the status panel port, `http://<PANEL_LISTEN_ADDRESS>:8787/metrics`. The panel listens on the **loopback only** (`PANEL_LISTEN_ADDRESS=127.0.0.1`, also after an upgrade from an older release), so by default only the board itself can scrape. For a Prometheus on another machine choose one:
+
+```sh
+# Only /metrics on the network (port 9101), the panel stays on the loopback:
+sudo sed -i 's/^METRICS_LISTEN=.*/METRICS_LISTEN=0.0.0.0:9101/' /etc/gospot/gospot.conf
+# or the whole status panel, /metrics included, on 8787 (also opens /api/dashboard and /api/status without a login):
+sudo sed -i 's/^PANEL_LISTEN_ADDRESS=.*/PANEL_LISTEN_ADDRESS=0.0.0.0/' /etc/gospot/gospot.conf
+sudo systemctl restart gospot-panel
+```
+
+A separate `METRICS_LISTEN` (`0.0.0.0:9101`, `:9101` or `127.0.0.1:9101`) serves only `/metrics`, and the panel port then answers `404` for it. The operator port (8789) never serves `/metrics`. There is no password, so scrape from a network you trust.
 
 ## Prometheus
 
@@ -23,7 +33,7 @@ scrape_configs:
   - job_name: gospot
     scrape_interval: 15s
     static_configs:
-      - targets: ['192.168.1.50:8787']   # your board
+      - targets: ['192.168.1.50:9101']   # your board: METRICS_LISTEN, or 8787 with PANEL_LISTEN_ADDRESS opened
 ```
 
 ## The metrics
