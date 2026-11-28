@@ -8,6 +8,7 @@
 - [Troubleshooting](Troubleshooting)
 - [HTTP API](API)
 - [Metrics](Metrics)
+- [Settings and secrets](Settings-and-secrets)
 - [FAQ](FAQ)
 - [Roadmap](Roadmap)
 
@@ -19,6 +20,7 @@
 - [Неполадки](Troubleshooting-ru)
 - [HTTP API](API-ru)
 - [Метрики](Metrics-ru)
+- [Настройки и секреты](Settings-and-secrets-ru)
 - [Вопросы и ответы](FAQ-ru)
 - [Планы](Roadmap-ru)
 
